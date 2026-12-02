@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bright Public School, CBSE — explore our campus, facilities and admission enquiries.">
+  <meta name="theme-color" content="#07111f">
+  <title>Bright Public School | Learn Without Limits</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #07111f;
+      --night-soft: #0c1b2b;
+      --panel: #102338;
+      --cyan: #54f2e3;
+      --blue: #70a7ff;
+      --lime: #d7ff70;
+      --white: #f4f8fc;
+      --muted: #a7b6c8;
+      --line: rgba(255, 255, 255, .12);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Space Grotesk", sans-serif;
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--night);
+      font-family: var(--font-body);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin: auto; }
+
+    .announcement {
+      padding: 9px 16px;
+      text-align: center;
+      color: var(--night);
+      background: var(--cyan);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(7, 17, 31, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--night);
+      background: linear-gradient(135deg, var(--cyan), var(--lime));
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(84, 242, 227, .25);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: .98rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand-name small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: #d1dae5;
+      font-size: .9rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      color: var(--night);
+      background: var(--cyan);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .nav-links .nav-cta:hover { color: var(--night); background: var(--lime); }
+    .menu-toggle {
+      display: none;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 670px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--night-soft);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(7,17,31,.98) 0%, rgba(7,17,31,.82) 43%, rgba(7,17,31,.22) 100%),
+        linear-gradient(0deg, rgba(7,17,31,.75), transparent 55%),
+        url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 10%;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(84,242,227,.22);
+      border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(84,242,227,.035), 0 0 0 95px rgba(84,242,227,.025);
+      content: "";
+    }
+    .hero-content { max-width: 720px; padding: 90px 0 110px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 2px;
+      background: var(--cyan);
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    .hero h1 {
+      max-width: 730px;
+      margin-bottom: 22px;
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    .hero h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 35px rgba(84,242,227,.2);
+    }
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 30px;
+      color: #d0dbe7;
+      font-size: clamp(1rem, 2vw, 1.13rem);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--night); background: var(--cyan); }
+    .button-primary:hover { background: var(--lime); }
+    .button-outline { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.05); }
+    .button-outline:hover { border-color: var(--cyan); }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 48px;
+    }
+    .fact-pill {
+      padding: 9px 13px;
+      color: #e6eef7;
+      background: rgba(7,17,31,.58);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: .82rem;
+      backdrop-filter: blur(8px);
+    }
+    .fact-pill strong { color: var(--lime); }
+
+    section { padding: 100px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 45px; }
+    .section-heading.center { margin-right: auto; margin-left: auto; text-align: center; }
+    .section-heading h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .section-heading .eyebrow { margin-bottom: 14px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; }
+    .about-visual {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background:
+        linear-gradient(0deg, rgba(7,17,31,.68), transparent 60%),
+        url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85") center / cover;
+    }
+    .visual-label {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      padding: 16px 18px;
+      background: rgba(7,17,31,.75);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .visual-label strong { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+    .visual-label span { color: var(--muted); font-size: .86rem; }
+    .about-copy h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+    .about-copy p { color: var(--muted); }
+    .about-points { display: grid; gap: 12px; margin: 24px 0 28px; }
+    .about-point { display: flex; align-items: center; gap: 11px; }
+    .check {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      place-items: center;
+      color: var(--night);
+      background: var(--lime);
+      border-radius: 50%;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .facilities { background: #0a1726; border-block: 1px solid var(--line); }
+    .facility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .facility-card {
+      min-height: 210px;
+      padding: 25px;
+      background: linear-gradient(145deg, rgba(16,35,56,.95), rgba(11,25,41,.85));
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .facility-card:hover { transform: translateY(-5px); border-color: rgba(84,242,227,.55); }
+    .facility-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      margin-bottom: 17px;
+      color: var(--cyan);
+      background: rgba(84,242,227,.1);
+      border: 1px solid rgba(84,242,227,.2);
+      border-radius: 12px;
+      font-size: 1.3rem;
+    }
+    .facility-card h3 { margin-bottom: 8px; font-size: 1.12rem; }
+    .facility-card p { margin-bottom: 0; color: var(--muted); font-size: .91rem; }
+
+    .campus-grid { display: grid; grid-template-columns: 1.25fr .75fr; grid-template-rows: 220px 220px; gap: 14px; }
+    .campus-image {
+      position: relative;
+      min-height: 200px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background-color: var(--panel);
+      background-position: center;
+      background-size: cover;
+    }
+    .campus-image:first-child { grid-row: span 2; }
+    .campus-image::after {
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(7,17,31,.8));
+      content: "";
+    }
+    .campus-image span {
+      position: absolute;
+      z-index: 1;
+      bottom: 16px;
+      left: 17px;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+    .campus-one { background-image: url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80"); }
+    .campus-two { background-image: url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"); }
+    .campus-three { background-image: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"); }
+
+    .admissions {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(84,242,227,.12), transparent 35%),
+        linear-gradient(135deg, #102338, #081421);
+      border-block: 1px solid var(--line);
+    }
+    .admissions-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 45px; align-items: center; }
+    .admissions h2 { margin-bottom: 16px; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -.06em; line-height: 1.05; }
+    .admissions p { color: var(--muted); }
+    .no-donation {
+      display: inline-block;
+      margin: 9px 0 22px;
+      padding: 7px 12px;
+      color: var(--night);
+      background: var(--lime);
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .admission-card {
+      padding: 28px;
+      background: rgba(7,17,31,.65);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .admission-card h3 { margin-bottom: 12px; font-size: 1.3rem; }
+    .admission-card p { margin-bottom: 20px; font-size: .92rem; }
+
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; }
+    .contact-card, .enquiry-form {
+      padding: 29px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .contact-card h3, .enquiry-form h3 { margin-bottom: 18px; font-size: 1.35rem; }
+    .contact-line { padding: 13px 0; border-top: 1px solid var(--line); }
+    .contact-line small { display: block; color: var(--muted); }
+    .contact-line a:hover { color: var(--cyan); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .enquiry-form input, .enquiry-form textarea {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 13px 14px;
+      color: var(--white);
+      background: #091726;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+    }
+    .enquiry-form input:focus, .enquiry-form textarea:focus { border-color: var(--cyan); }
+    .enquiry-form textarea { min-height: 115px; resize: vertical; }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+    .form-success { display: none; margin-top: 12px; color: var(--lime); font-weight: 700; }
+
+    footer { padding: 25px 0; background: #050c14; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .84rem; }
+    .footer-inner strong { color: var(--white); }
+
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 15px 20px 20px;
+        background: rgba(7,17,31,.98);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; flex-direction: column; gap: 0; }
+      .nav-links a { padding: 12px 8px; }
+      .nav-links .nav-cta { text-align: center; }
+      .about-grid, .admissions-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-visual { min-height: 340px; }
+      .facility-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .hero { min-height: 620px; }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(7,17,31,.92), rgba(7,17,31,.5)),
+          linear-gradient(0deg, rgba(7,17,31,.8), transparent),
+          url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80") center / cover;
+      }
+      section { padding: 72px 0; }
+      .facility-grid { grid-template-columns: 1fr; }
+      .campus-grid { grid-template-columns: 1fr; grid-template-rows: 260px 190px 190px; }
+      .campus-image:first-child { grid-row: auto; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-inner { flex-direction: column; }
+      .hero-facts { margin-top: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    CBSE Affiliated &nbsp;·&nbsp; Affiliation No. 930585/05 &nbsp;·&nbsp; No Donation
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Bright Public School home">
+        <span class="brand-mark">B</span>
+        <span class="brand-name">BRIGHT PUBLIC SCHOOL<small>Learn without limits</small></span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">Our School</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#campus">Campus</a>
+        <a href="#admissions">Admissions</a>
+        <a class="nav-cta" href="#contact">Talk to Us ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Bright minds. Brighter futures.</div>
+          <h1>Curiosity is the start of <span>everything.</span></h1>
+          <p class="hero-copy">
+            A CBSE-affiliated, fully digitalized school creating space for
+            students to learn, explore and grow.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="#admissions">Explore Admissions <span>↗</span></a>
+            <a class="button button-outline" href="#facilities">Discover Our School</a>
+          </div>
+          <div class="hero-facts">
+            <span class="fact-pill"><strong>CBSE</strong> Affiliated</span>
+            <span class="fact-pill"><strong>Digital</strong> Learning</span>
+            <span class="fact-pill"><strong>No</strong> Donation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="visual-label">
+            <strong>A place to learn and belong.</strong>
+            <span>Bright Public School · Vallikkavu</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">A brighter way to learn</div>
+          <h2>More than lessons. A launchpad for life.</h2>
+          <p>
+            At Bright Public School, students can build knowledge and discover
+            their interests in a learning environment shaped by technology,
+            creativity and community.
+          </p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span> CBSE-affiliated learning</div>
+            <div class="about-point"><span class="check">✓</span> Fully digitalized school</div>
+            <div class="about-point"><span class="check">✓</span> Academics, arts and activities</div>
+          </div>
+          <a class="button button-outline" href="#contact">Ask us a question ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="facilities" id="facilities">
+      <div class="container">
+        <div class="section-heading center">
+          <div class="eyebrow">Built for discovery</div>
+          <h2>Room to explore. Tools to thrive.</h2>
+          <p>From science and technology to movement and the arts, there’s more than one way to shine.</p>
+        </div>
+
+        <div class="facility-grid">
+          <article class="facility-card">
+            <div class="facility-icon">⚗</div>
+            <h3>Science Lab</h3>
+            <p>Hands-on exploration that brings classroom concepts to life.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">▣</div>
+            <h3>Digital Classroom</h3>
+            <p>Technology-supported lessons for interactive learning.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">◎</div>
+            <h3>Digital Language Lab</h3>
+            <p>A dedicated space for language learning and communication.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">⌘</div>
+            <h3>Computer Lab</h3>
+            <p>Build digital skills through practical computer learning.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">♫</div>
+            <h3>Instrumental Music</h3>
+            <p>Discover rhythm, creativity and the joy of making music.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">✦</div>
+            <h3>Arts, Yoga & Karate</h3>
+            <p>Drawing, painting, yoga, dance and karate for all-round growth.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">↗</div>
+            <h3>Playground</h3>
+            <p>Outdoor space for activity, play and time together.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">◈</div>
+            <h3>Dance Classes</h3>
+            <p>Expressive movement that helps students find their rhythm.</p>
+          </article>
+          <article class="facility-card">
+            <div class="facility-icon">＋</div>
+            <h3>Learning Community</h3>
+            <p>A welcoming school environment for students to learn and grow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A glimpse of school life</div>
+          <h2>Spaces that spark possibility.</h2>
+          <p>Explore the campus and learning spaces at Bright Public School.</p>
+        </div>
+        <div class="campus-grid">
+          <div class="campus-image campus-one"><span>Our Campus</span></div>
+          <div class="campus-image campus-two"><span>Learning Together</span></div>
+          <div class="campus-image campus-three"><span>Curiosity in Action</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admissions" id="admissions">
+      <div class="container admissions-grid">
+        <div>
+          <div class="eyebrow">Your next chapter starts here</div>
+          <h2>Ready to find your bright?</h2>
+          <p>
+            Contact the school office for current admission availability,
+            application steps, required documents and fee information.
+          </p>
+          <div class="no-donation">NO DONATION</div>
+          <div class="actions">
+            <a class="button button-primary" href="tel:04852208565">Call the School ↗</a>
+            <a class="button button-outline" href="#contact">Send an Enquiry</a>
+          </div>
+        </div>
+        <div class="admission-card">
+          <h3>School details</h3>
+          <p>
+            <strong>Bright Public School</strong><br>
+            CBSE · Affiliation No. 930585/05<br>
+            Vallikkavu, Kollam
+          </p>
+          <a href="tel:04852208565">0485-2208565</a><br>
+          <a href="tel:04852208260">0485-2208260</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">We’re here to help</div>
+          <h2>Let’s start a conversation.</h2>
+          <p>Call the school or send an enquiry. The school office can confirm the latest admission details.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Contact the school</h3>
+            <div class="contact-line">
+              <small>Location</small>
+              Vallikkavu, Kollam
+            </div>
+            <div class="contact-line">
+              <small>Phone</small>
+              <a href="tel:04852208565">0485-2208565</a><br>
+              <a href="tel:04852208260">0485-2208260</a>
+            </div>
+            <div class="contact-line">
+              <small>CBSE affiliation</small>
+              Affiliation No. 930585/05
+            </div>
+          </div>
+
+          <form class="enquiry-form" id="enquiry-form">
+            <h3>Send an enquiry</h3>
+            <div class="form-row">
+              <input name="name" type="text" placeholder="Parent / student name" aria-label="Parent or student name" required>
+              <input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" required>
+            </div>
+            <input name="email" type="email" placeholder="Email address (optional)" aria-label="Email address">
+            <textarea name="message" placeholder="How can we help?" aria-label="Your message" required></textarea>
+            <button class="button button-primary" type="submit">Send Enquiry ↗</button>
+            <p class="form-note">This demo form doesn’t send messages yet. Please call the school directly, or connect it to an email/form service before publishing.</p>
+            <p class="form-success" id="form-success" role="status">Thanks! Please call the school office to complete your enquiry.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Bright Public School</strong> · CBSE · Affiliation No. 930585/05</span>
+      <span>Vallikkavu, Kollam · 0485-2208565 / 2208260</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelector("#enquiry-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-success").style.display = "block";
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
